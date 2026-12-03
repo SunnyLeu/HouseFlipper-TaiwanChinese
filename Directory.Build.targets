@@ -1,0 +1,33 @@
+<Project InitialTargets="HfCheckStandaloneOutput;HfCheckProjectContext">
+  <Target Name="HfCheckStandaloneOutput" Condition="'$(HfStandaloneTestContext)' == 'true'">
+    <PropertyGroup>
+      <HfRelativeTestOutput>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(HfOutputRoot)'))</HfRelativeTestOutput>
+    </PropertyGroup>
+    <Error Condition="!$([System.IO.Path]::IsPathRooted('$(HfRelativeTestOutput)')) And !$([System.String]::Copy('$(HfRelativeTestOutput)').StartsWith('..$([System.IO.Path]::DirectorySeparatorChar)'))" Text="Use a standalone test output directory outside the source tree: $(HfOutputRoot)" />
+  </Target>
+  <!-- Project load and property queries do not run targets. Restore and
+       IntelliSense targets may run once the external IDE inputs exist. -->
+  <Target Name="HfCheckProjectContext" Condition="'$(HfStandaloneTestContext)' != 'true' And '$(HfFormalContext)' != 'true' And '$(HfIdeContext)' != 'true'">
+    <Error Text="No prepared context for $(MSBuildProjectFullPath). For IDE references run scripts/Prepare-Ide.ps1 with -GameRoot, -DependencyRoot and -IdeRoot. Expected checkout binding: $(HfIdePointer). For a product build run Build.ps1 with -GameRoot, -DependencyRoot and -ArtifactRoot." />
+  </Target>
+  <!-- IDE targets can resolve references, return Roslyn arguments or produce
+       reference-only metadata. Executable compilation and packaging belong to
+       the standard isolated build; setting DesignTimeBuild alone cannot enable them. -->
+  <Target Name="HfRequireFormalBuild" BeforeTargets="BeforeBuild;BeforeRebuild;Pack;Publish;VSTest" Condition="'$(HfStandaloneTestContext)' != 'true' And '$(HfFormalContext)' != 'true'">
+    <Error Text="Product build requires the isolated workspace for $(MSBuildProjectFullPath). Run Build.ps1 with -GameRoot, -DependencyRoot and a new external -ArtifactRoot. Current artifact root: '$(HF1TW_ARTIFACT_ROOT)'." />
+  </Target>
+  <Target Name="HfRequireCompileContext" BeforeTargets="CoreCompile" Condition="'$(HfStandaloneTestContext)' != 'true' And '$(HfFormalContext)' != 'true' And '$(SkipCompilerExecution)' != 'true' And !('$(HfIdeContext)' == 'true' And '$(DesignTimeBuild)' == 'true' And '$(ProduceOnlyReferenceAssembly)' == 'true')">
+    <Error Text="Implementation compilation of $(MSBuildProjectFullPath) requires Build.ps1 with -GameRoot, -DependencyRoot and a new external -ArtifactRoot." />
+  </Target>
+  <!-- Editors use live project references. Non-hosted design-time builds also
+       need the referenced assemblies on disk. Refresh their metadata from the
+       current sources using the normal incremental compiler dependencies. -->
+  <Target Name="HfPrepareIdeReferences" BeforeTargets="ResolveProjectReferences" Condition="'$(HfIdeContext)' == 'true' And '@(ProjectReference)' != ''">
+    <MSBuild Projects="@(ProjectReference)" Targets="HfWriteIdeReference"
+             Properties="Configuration=$(Configuration);BuildProjectReferences=false;DesignTimeBuild=true;SkipCompilerExecution=false;ProduceOnlyReferenceAssembly=true;ProduceReferenceAssembly=false;DebugType=None;DebugSymbols=false" />
+  </Target>
+  <Target Name="HfWriteIdeReference" DependsOnTargets="Compile" Condition="'$(HfIdeContext)' == 'true' And '$(ProduceOnlyReferenceAssembly)' == 'true'">
+    <Copy SourceFiles="@(IntermediateAssembly)" DestinationFiles="$(TargetPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(IntermediateAssembly)" DestinationFiles="$(IntermediateOutputPath)ref/$(TargetFileName)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

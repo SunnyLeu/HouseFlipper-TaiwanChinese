@@ -1,0 +1,26 @@
+# Keep text files LF in both Git and the working tree, on every platform.
+* text=auto eol=lf
+
+# Windows batch scripts use CRLF in the working tree (LF in Git).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Exclude binary file formats from end-of-line conversion.
+*.7z -text
+*.zip -text
+*.dll -text
+*.exe -text
+*.pdb -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.webp -text
+*.ttf -text
+*.otf -text
+*.woff -text
+*.woff2 -text
+*.pdf -text
+*.assets -text
+*.bundle -text
+*.unity3d -text

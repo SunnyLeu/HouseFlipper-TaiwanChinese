@@ -1,0 +1,39 @@
+name: Source and isolated tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Verify portable engineering tools
+        shell: pwsh
+        run: |
+          $pins = Get-Content scripts/engineering-tools.json -Raw | ConvertFrom-Json
+          $archives = @(
+              @{ pin=$pins.powerShell; repository='PowerShell'; tag='v'+$pins.powerShell.version; file='PowerShell-'+$pins.powerShell.version+'-win-x64.zip'; directory='pwsh' }
+              @{ pin=$pins.scriptAnalyzer; repository='PSScriptAnalyzer'; tag=$pins.scriptAnalyzer.version; file='PSScriptAnalyzer.'+$pins.scriptAnalyzer.version+'.nupkg'; directory='analyzer' }
+          )
+          foreach ($archive in $archives) {
+              $uri = 'https://github.com/PowerShell/{0}/releases/download/{1}/{2}' -f $archive.repository,$archive.tag,$archive.file
+              $path = Join-Path $env:RUNNER_TEMP $archive.file
+              Invoke-WebRequest -Uri $uri -OutFile $path
+              $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+              if ($actual -ne $archive.pin.sha256) { throw "Digest mismatch for $uri expected=$($archive.pin.sha256) actual=$actual" }
+              [IO.Compression.ZipFile]::ExtractToDirectory($path,(Join-Path $env:RUNNER_TEMP $archive.directory))
+          }
+      - name: Analyze sources and exercise isolated font behavior
+        shell: pwsh
+        run: |
+          & "$env:RUNNER_TEMP/pwsh/pwsh.exe" -NoProfile -NonInteractive -File scripts/Test-ContinuousIntegration.ps1 -ArtifactRoot "$env:RUNNER_TEMP/validation" -AnalyzerManifest "$env:RUNNER_TEMP/analyzer/PSScriptAnalyzer.psd1"
+          exit $LASTEXITCODE

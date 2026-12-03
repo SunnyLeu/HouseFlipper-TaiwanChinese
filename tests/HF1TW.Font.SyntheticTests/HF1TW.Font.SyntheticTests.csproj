@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/HF1TW.Plugin/TaiwanFontAssets.cs" Link="TaiwanFontAssets.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/JhengHeiFontSource.cs" Link="JhengHeiFontSource.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontSourceCatalog.cs" Link="FontSourceCatalog.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WindowsInstalledFontLookup.cs" Link="WindowsInstalledFontLookup.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WorkshopPageCallbacks.cs" Link="WorkshopPageCallbacks.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WorkshopCommands.cs" Link="WorkshopCommands.cs" />
+    <Compile Include="WorkshopEventTests.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WorkshopRuntime.FontRequest.cs" Link="WorkshopRuntime.FontRequest.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/TaiwanFontRuntime.Sources.cs" Link="TaiwanFontRuntime.Sources.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WorkshopOptionLease.cs" Link="WorkshopOptionLease.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontTextPolicy.cs" Link="FontTextPolicy.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontDiagnostics.cs" Link="FontDiagnostics.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontNativeTrace.cs" Link="FontNativeTrace.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/HintTarget.cs" Link="HintTarget.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/LaptopClockLayout.cs" Link="LaptopClockLayout.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/StartupTiming.cs" Link="StartupTiming.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/TmpFontAdapter.cs" Link="TmpFontAdapter.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/LegacyFontAdapter.Origins.cs" Link="LegacyFontAdapter.Origins.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/LegacyFontAdapter.cs" Link="LegacyFontAdapter.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/ImguiFontAdapter.cs" Link="ImguiFontAdapter.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/ImguiStyleCache.cs" Link="ImguiStyleCache.cs" />
+    <Compile Include="StyleDoubles.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/TaiwanTextRegistry.cs" Link="TaiwanTextRegistry.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/TaiwanFontRuntime.Player.cs" Link="TaiwanFontRuntime.Player.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/TaiwanFontRuntime.Corpus.cs" Link="TaiwanFontRuntime.Corpus.cs" />
+    <Compile Include="PlayerRequestTests.cs" /><Compile Include="Stubs.cs" /><Compile Include="Program.cs" /><Compile Include="LifecycleTests.cs" /><Compile Include="RepairTests.cs" />
+    <Compile Include="../../src/HF1TW.Core/WorkshopModel.cs" Link="WorkshopModel.cs" />
+    <Compile Include="../../src/HF1TW.Core/PlayerText.cs" Link="PlayerText.cs" />
+    <EmbeddedResource Include="../../data/workshop-text.json" LogicalName="HF1TW.WorkshopText" />
+    <Compile Include="../../src/HF1TW.Core/DebugSafeException.cs" Link="DebugSafeException.cs" />
+    <Compile Include="../../src/Shared/ExceptionText.cs" Link="ExceptionText.cs" />
+  </ItemGroup>
+</Project>

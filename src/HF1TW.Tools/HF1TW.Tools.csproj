@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HF1TW.Core/HF1TW.Core.csproj" />
+    <ProjectReference Include="../HF1TW.Compatibility/HF1TW.Compatibility.csproj" />
+    <Reference Include="Mono.Cecil"><HintPath>$(LoaderReferences)/Mono.Cecil.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameReferences)/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

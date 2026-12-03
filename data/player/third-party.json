@@ -1,0 +1,14 @@
+{
+  "schema": "HF1TW.PlayerThirdParty/1",
+  "loaderArchiveSha256": "6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755",
+  "doorstopSource": {"file":"UnityDoorstop-4.6.0-source.zip","sha256":"50ba7c659284f3aea765ac98b6283c6cd8b242a1886ba53f84a109fe108aa052","commit":"1c3ece1f1e6c20f4aa74d5402baabf8a0098d282","url":"https://github.com/NeighTools/UnityDoorstop/tree/1c3ece1f1e6c20f4aa74d5402baabf8a0098d282"},
+  "licenses": [
+    {"file":"BepInEx.LICENSE.txt","sha256":"e6e534ef6f4347b6449407ee046a3d09cb0174c6f688c996ad0bed94b74b3933","url":"https://github.com/BepInEx/BepInEx/blob/v5.4.23.6/LICENSE","license":"MIT"},
+    {"file":"BepInEx.Harmony.LICENSE.txt","sha256":"feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d","url":"https://github.com/BepInEx/BepInEx.Harmony/blob/d4cdcb4cdeac14a0b77012165f5f5a9f5032a9fa/LICENSE","license":"MIT"},
+    {"file":"HarmonyX.LICENSE.txt","sha256":"00de20316bb5f2b227a7219384785e0970ab0c800daf374c1962e370c33497de","url":"https://github.com/BepInEx/HarmonyX/blob/v2.9.0/LICENSE","license":"MIT"},
+    {"file":"Harmony.LICENSE.txt","sha256":"a5883d0c45eb7e176d3d1631220e7f96e958e37064773d40245ae6db560bbd6d","url":"https://github.com/BepInEx/HarmonyX/blob/v2.9.0/LICENSE.Harmony","license":"MIT"},
+    {"file":"UnityDoorstop.LICENSE.txt","sha256":"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331","url":"https://github.com/NeighTools/UnityDoorstop/blob/v4.6.0/LICENSE","license":"LGPL-2.1"},
+    {"file":"MonoMod.LICENSE.txt","sha256":"0b64833222e3c6a426ad29362d26334619fe02eaf2b89ea9c37805521896c920","url":"https://github.com/MonoMod/MonoMod/blob/v22.01.29.01/LICENSE","license":"MIT"},
+    {"file":"Mono.Cecil.LICENSE.txt","sha256":"13d58ecbed676511c0c4c4009bff107025e50007ff5e7901dc562700ec62509e","url":"https://github.com/jbevain/cecil/blob/0.10.4/LICENSE.txt","license":"MIT"}
+  ]
+}

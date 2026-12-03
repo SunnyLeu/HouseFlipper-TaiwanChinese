@@ -1,0 +1,59 @@
+<Project>
+  <!-- Evaluation is read-only. Build.ps1 owns the formal workspace; IDE restore
+       and design-time targets use a separately prepared, checkout-bound root. -->
+  <PropertyGroup>
+    <HfExpectedWorkspace Condition="'$(HF1TW_ARTIFACT_ROOT)' != ''">$([MSBuild]::NormalizeDirectory('$(HF1TW_ARTIFACT_ROOT)', 'workspace'))</HfExpectedWorkspace>
+    <HfFormalContext Condition="'$(HfExpectedWorkspace)' == '$(MSBuildThisFileDirectory)' And '$(HF1TW_BUILD_WORKSPACE)' == '$(MSBuildThisFileDirectory)' And Exists('$(HF1TW_ARTIFACT_ROOT)/isolation.json')">true</HfFormalContext>
+    <HfIdePointer>$(MSBuildThisFileDirectory)hf1tw.ide.user</HfIdePointer>
+    <HfIdeRoot Condition="'$(HfFormalContext)' != 'true' And Exists('$(HfIdePointer)')">$([System.IO.File]::ReadAllText('$(HfIdePointer)').Trim())</HfIdeRoot>
+    <HfIdeOwner Condition="'$(HfIdeRoot)' != '' And Exists('$(HfIdeRoot)/workspace.txt')">$([System.IO.File]::ReadAllText('$(HfIdeRoot)/workspace.txt').Trim())</HfIdeOwner>
+    <HfIdeContext Condition="'$(HfIdeOwner)' == '$(MSBuildThisFileDirectory)'">true</HfIdeContext>
+    <!-- An unequipped checkout can be evaluated. InitialTargets stops actual
+         target execution before a restore or compiler can write to this path. -->
+    <HfWorkspaceKey>$([MSBuild]::StableStringHash('$(MSBuildThisFileDirectory)'))</HfWorkspaceKey>
+    <HfOutputRoot>$([MSBuild]::NormalizeDirectory('$([System.IO.Path]::GetTempPath())', 'HF1TW-Unprepared', '$(HfWorkspaceKey)'))</HfOutputRoot>
+    <HfOutputRoot Condition="'$(HfIdeContext)' == 'true'">$(HfIdeRoot)/projects/</HfOutputRoot>
+    <HfOutputRoot Condition="'$(HfFormalContext)' == 'true'">$(HF1TW_ARTIFACT_ROOT)/workspace/</HfOutputRoot>
+    <!-- This test links product font code to dependency doubles; it needs no game references. -->
+    <HfStandaloneProject>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', 'tests/HF1TW.Font.SyntheticTests/HF1TW.Font.SyntheticTests.csproj'))</HfStandaloneProject>
+    <HfStandaloneTestContext Condition="'$(MSBuildProjectFullPath)' == '$(HfStandaloneProject)' And '$(HfStandaloneTestRoot)' != '' And $([System.IO.Path]::IsPathFullyQualified('$(HfStandaloneTestRoot)'))">true</HfStandaloneTestContext>
+    <HfOutputRoot Condition="'$(HfStandaloneTestContext)' == 'true'">$([MSBuild]::NormalizeDirectory('$(HfStandaloneTestRoot)'))</HfOutputRoot>
+  </PropertyGroup>
+  <PropertyGroup>
+    <HF1TWIdentityText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)src/HF1TW.Core/ModuleIdentity.cs'))</HF1TWIdentityText>
+    <HF1TWModuleVersion>$([System.Text.RegularExpressions.Regex]::Match('$(HF1TWIdentityText)', '(?&lt;=public const string Version = &quot;)[0-9]+\.[0-9]+\.[0-9]+(?=&quot;;)').Value)</HF1TWModuleVersion>
+    <HF1TWModuleName>$([System.Text.RegularExpressions.Regex]::Unescape($([System.Text.RegularExpressions.Regex]::Match('$(HF1TWIdentityText)', '(?&lt;=public const string Name = &quot;)[^&quot;]+').Value)))</HF1TWModuleName>
+    <AssemblyVersion>$(HF1TWModuleVersion).0</AssemblyVersion>
+    <FileVersion>$(HF1TWModuleVersion).0</FileVersion>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>$(HF1TWModuleVersion)</Version>
+    <Title>$(HF1TWModuleName)</Title>
+    <AssemblyTitle>$(HF1TWModuleName)</AssemblyTitle>
+    <Product>$(HF1TWModuleName)</Product>
+    <HF1TWProjectRelative>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)'))</HF1TWProjectRelative>
+    <BaseOutputPath>$(HfOutputRoot)$(HF1TWProjectRelative)/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(HfOutputRoot)$(HF1TWProjectRelative)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <RestorePackagesPath>$(NUGET_PACKAGES)</RestorePackagesPath>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <BuildInParallel>false</BuildInParallel>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <RestoreIgnoreFailedSources>false</RestoreIgnoreFailedSources>
+    <NuGetAudit>false</NuGetAudit>
+    <GameReferences>$(MSBuildThisFileDirectory).cache/references</GameReferences>
+    <LoaderReferences>$(MSBuildThisFileDirectory).cache/loader/BepInEx/core</LoaderReferences>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/HF1TW/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HfIdeContext)' == 'true'">
+    <GameReferences>$(HfIdeRoot)/references/game</GameReferences>
+    <LoaderReferences>$(HfIdeRoot)/references/loader</LoaderReferences>
+    <RestoreSources>$(HfIdeRoot)/feed</RestoreSources>
+    <RestorePackagesPath>$(HfIdeRoot)/packages</RestorePackagesPath>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <BuildProjectReferences>false</BuildProjectReferences>
+  </PropertyGroup>
+</Project>

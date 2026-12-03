@@ -1,0 +1,98 @@
+{
+  "schema": "HF1TW.PlayerRemoval/1",
+  "revision": 2,
+  "files": [
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Plugin.dll",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Core.dll",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Compatibility.dll",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Plugin.pdb",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Core.pdb",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/HF1TW.Compatibility.pdb",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/zh-TW.json",
+      "category": "Module"
+    },
+    {
+      "path": "BepInEx/plugins/HF1TW/ownership.json",
+      "category": "Receipt"
+    },
+    {
+      "path": ".doorstop_version",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "doorstop_config.ini",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "winhttp.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/0Harmony.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/0Harmony20.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Harmony.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Preloader.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/HarmonyXInterop.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Mdb.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Pdb.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/Mono.Cecil.Rocks.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "category": "SharedLoader"
+    },
+    {
+      "path": "BepInEx/core/MonoMod.Utils.dll",
+      "category": "SharedLoader"
+    }
+  ]
+}

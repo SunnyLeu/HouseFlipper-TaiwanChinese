@@ -1,0 +1,34 @@
+{
+  "Roles": {
+    "query": {
+      "DeclaringType": "\u0660\u0667\u0661\u0663\u0627\u0644",
+      "FullName": "System.Boolean \u0660\u0667\u0661\u0663\u0627\u0644::\u0634\u0674\u066d\u0628\u0622\u063f(System.String,System.String&,System.Boolean,System.Int32,System.Boolean,System.Boolean,UnityEngine.GameObject,System.String,System.Boolean)",
+      "CanonicalSha256": "d4218b080550e9356713d910b0e6264197c7f4074599b734c0f22bc5482db436"
+    },
+    "sourceQuery": {
+      "DeclaringType": "I2.Loc.LanguageSourceData",
+      "FullName": "System.Boolean I2.Loc.LanguageSourceData::\u0634\u0674\u066d\u0628\u0622\u063f(System.String,System.String&,System.String,System.String,System.Boolean,System.Boolean)",
+      "CanonicalSha256": "9b9e1bee7cbd9c2fb5d85ff23ea49a92021720077a56af45fffaa4d0b69f7e0f"
+    },
+    "languageName": {
+      "DeclaringType": "\u0660\u0667\u0661\u0663\u0627\u0644",
+      "FullName": "System.String \u0660\u0667\u0661\u0663\u0627\u0644::\u0639\u0670\u0644\u065a\u0611\u0632()",
+      "CanonicalSha256": "e9851bbaf64fa9140f031164a6237ac6106f892f101c3486699ceb7fc7ca7d38"
+    },
+    "languageCode": {
+      "DeclaringType": "\u0660\u0667\u0661\u0663\u0627\u0644",
+      "FullName": "System.String \u0660\u0667\u0661\u0663\u0627\u0644::\u0629\u0648\u0653\u0629\u0611\u0624()",
+      "CanonicalSha256": "084771a54e7ac6ec4bbd264659dc8a6ce30979eefef417222b2872a50fbb9619"
+    },
+    "languageWriter0": {
+      "DeclaringType": "\u0660\u0667\u0661\u0663\u0627\u0644",
+      "FullName": "System.Void \u0660\u0667\u0661\u0663\u0627\u0644::\u0687\u066a\u0626\u0639\u0626\u066b(System.String,System.String,System.Boolean,System.Boolean)",
+      "CanonicalSha256": "200a818770fb57e118e8f31fd33ea947aa69b00cb9ffb3cd8e71b56d3abf8a76"
+    },
+    "languageWriter1": {
+      "DeclaringType": "\u0660\u0667\u0661\u0663\u0627\u0644",
+      "FullName": "System.Void \u0660\u0667\u0661\u0663\u0627\u0644::\u0625\u0622\u0624\u064a\u067d\u0653(System.String)",
+      "CanonicalSha256": "32272745406aa27b850ca9fc7de97ba453eeff534764191c90d98abfb66ce8ed"
+    }
+  }
+}

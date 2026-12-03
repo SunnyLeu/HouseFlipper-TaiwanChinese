@@ -1,0 +1,94 @@
+{
+  "rules": [
+    {
+      "keys": [
+        "Appraisers/BelleRay_name"
+      ],
+      "required_target_literal": "Belle"
+    },
+    {
+      "keys": [
+        "Appraisers/BelleRay_surname"
+      ],
+      "required_target_literal": "Ray"
+    },
+    {
+      "keys": [
+        "Appraisers/GrannyChoco_surname"
+      ],
+      "required_target_literal": "Sugu"
+    },
+    {
+      "keys": [
+        "Appraisers/LucíaPadilla_name"
+      ],
+      "required_target_literal": "Lucia"
+    },
+    {
+      "keys": [
+        "Appraisers/LucíaPadilla_surname"
+      ],
+      "required_target_literal": "Padilla"
+    },
+    {
+      "keys": [
+        "Items/luxury_house_00041",
+        "Items/luxury_house_00042",
+        "Items/luxury_house_00043",
+        "Items/luxury_house_00044",
+        "Items/luxury_house_00045",
+        "Items/luxury_house_00046",
+        "Items/luxury_house_00047",
+        "Items/vintage_00041",
+        "Items/vintage_00042",
+        "Items/vintage_00043",
+        "Items/vintage_00044",
+        "Items/vintage_00045",
+        "Items/vintage_00046",
+        "Items/vintage_00047"
+      ],
+      "required_target_literal": "Vinitor"
+    },
+    {
+      "keys": [
+        "Items/luxury_house_00029",
+        "Items/luxury_house_00030",
+        "Items/luxury_house_00031",
+        "Items/luxury_house_00032",
+        "Items/luxury_house_00033",
+        "Items/luxury_house_00034",
+        "Items/luxury_house_00035",
+        "Items/luxury_house_00036",
+        "Items/luxury_house_00037",
+        "Items/luxury_house_00038",
+        "Items/luxury_house_00039",
+        "Items/luxury_house_00040",
+        "Items/luxury_house_00083",
+        "Items/luxury_house_00084",
+        "Items/luxury_house_00085",
+        "Items/luxury_house_00086",
+        "Items/luxury_house_00087",
+        "Items/luxury_house_00088",
+        "Items/luxury_house_00089",
+        "Items/luxury_house_00090",
+        "Items/luxury_house_00091",
+        "Items/luxury_house_00092",
+        "Items/luxury_house_00764",
+        "Items/luxury_house_00836",
+        "Items/vintage_00029",
+        "Items/vintage_00030",
+        "Items/vintage_00031",
+        "Items/vintage_00032",
+        "Items/vintage_00033",
+        "Items/vintage_00034",
+        "Items/vintage_00035",
+        "Items/vintage_00036",
+        "Items/vintage_00037",
+        "Items/vintage_00038",
+        "Items/vintage_00039",
+        "Items/vintage_00040"
+      ],
+      "required_target_literal": "Remaris"
+    }
+  ]
+}

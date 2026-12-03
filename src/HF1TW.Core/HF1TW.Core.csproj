@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.0</TargetFramework></PropertyGroup>
+  <ItemGroup><Reference Include="Newtonsoft.Json"><HintPath>$(GameReferences)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+  <ItemGroup><Compile Include="../Shared/ExceptionText.cs" Link="ExceptionText.cs" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../data/workshop-text.json" LogicalName="HF1TW.WorkshopText" />
+    <EmbeddedResource Include="../../data/workshop-defaults.json" LogicalName="HF1TW.WorkshopDefaults" />
+  </ItemGroup>
+</Project>

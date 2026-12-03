@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "path": "HouseFlipper_Data/resources.assets"
+    },
+    {
+      "path": "HouseFlipper_Data/Managed/Assembly-CSharp.dll"
+    },
+    {
+      "path": "HouseFlipper_Data/Managed/Assembly-CSharp-firstpass.dll"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/HF1TW.Plugin/FaultNotice.cs" Link="FaultNotice.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/NativeFaultDialog.cs" Link="NativeFaultDialog.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontDiagnostics.cs" Link="FontDiagnostics.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontTextPolicy.cs" Link="FontTextPolicy.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontHookContract.cs" Link="FontHookContract.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/NativeSettingsMethods.cs" Link="NativeSettingsMethods.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/WorkshopCommands.cs" Link="WorkshopCommands.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/NativeTemplatePolicy.cs" Link="NativeTemplatePolicy.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/JhengHeiFontSource.cs" Link="JhengHeiFontSource.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontSourceCatalog.cs" Link="FontSourceCatalog.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/I2FontPolicy.cs" Link="I2FontPolicy.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/I2FontContract.cs" Link="I2FontContract.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontPatchTransaction.cs" Link="FontPatchTransaction.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/FontPatchOwnership.cs" Link="FontPatchOwnership.cs" />
+    <Compile Include="../../src/HF1TW.Plugin/ImguiStyleCache.cs" Link="ImguiStyleCache.cs" />
+    <ProjectReference Include="../../src/HF1TW.Core/HF1TW.Core.csproj" />
+    <ProjectReference Include="../../src/HF1TW.Compatibility/HF1TW.Compatibility.csproj" />
+    <Reference Include="Mono.Cecil"><HintPath>$(LoaderReferences)/Mono.Cecil.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LoaderReferences)/0Harmony.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameReferences)/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="System.Reflection.MetadataLoadContext"><HintPath>$(MSBuildSDKsPath)/../System.Reflection.MetadataLoadContext.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

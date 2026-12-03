@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HF1TW.Core/HF1TW.Core.csproj" />
+    <Reference Include="Mono.Cecil"><HintPath>$(LoaderReferences)/Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameReferences)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <EmbeddedResource Include="../../data/compatibility-baseline.json" Condition="Exists('../../data/compatibility-baseline.json')" LogicalName="HF1TW.Baseline" />
+  </ItemGroup>
+</Project>
